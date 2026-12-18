@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PotatoMc</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <aside class="side">
+    <div class="brand"><span class="logo">🥔</span><span>PotatoMc</span></div>
+    <nav>
+      <button class="nav active" data-tab="play" data-i18n="nav_play"></button>
+      <button class="nav" data-tab="mods" data-i18n="nav_mods"></button>
+      <button class="nav" data-tab="settings" data-i18n="nav_settings"></button>
+    </nav>
+    <div class="ver">v0.1.0</div>
+  </aside>
+
+  <main>
+    <!-- PLAY -->
+    <section id="tab-play" class="tab active">
+      <div class="card">
+        <h3 data-i18n="account"></h3>
+        <div class="seg" id="acc-seg">
+          <button data-kind="offline" data-i18n="acc_offline"></button>
+          <button data-kind="microsoft" data-i18n="acc_microsoft"></button>
+        </div>
+        <div id="acc-offline" class="row">
+          <label data-i18n="username"></label>
+          <input id="username" maxlength="16" spellcheck="false" />
+        </div>
+        <div id="acc-ms" class="hidden">
+          <div id="ms-signed" class="row hidden">
+            <span><span data-i18n="signed_in"></span> <b id="ms-name"></b></span>
+            <button id="ms-out" class="btn ghost" data-i18n="sign_out"></button>
+          </div>
+          <div id="ms-signin" class="row">
+            <button id="ms-in" class="btn" data-i18n="sign_in_ms"></button>
+          </div>
+          <div id="ms-code" class="code hidden">
+            <p data-i18n="ms_open_hint"></p>
+            <div class="big" id="ms-user-code"></div>
+            <div class="mono" id="ms-uri"></div>
+            <p class="muted" data-i18n="ms_waiting"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card grid">
+        <div>
+          <label data-i18n="version"></label>
+          <select id="mc"></select>
+          <label class="check"><input type="checkbox" id="snap" /> <span data-i18n="snapshots"></span></label>
+        </div>
+        <div>
+          <label data-i18n="loader"></label>
+          <select id="loader"></select>
+          <div id="lv-wrap">
+            <label data-i18n="loader_version"></label>
+            <select id="lv"></select>
+          </div>
+        </div>
+      </div>
+
+      <div class="play-area">
+        <button id="play" class="play"><span data-i18n="play"></span></button>
+        <div class="progress"><div id="bar"></div></div>
+        <div id="status" class="muted"></div>
+      </div>
+    </section>
+
+    <!-- MODS -->
+    <section id="tab-mods" class="tab">
+      <div id="mods-vanilla" class="card hidden"><p data-i18n="mods_vanilla"></p></div>
+      <div id="mods-main">
+        <div class="bar-row">
+          <h2 id="mods-head"></h2>
+          <div class="spacer"></div>
+          <button id="btn-updates" class="btn ghost" data-i18n="btn_check_updates"></button>
+          <button id="btn-fps" class="btn" title=""><span data-i18n="fps_pack"></span></button>
+        </div>
+        <p class="muted small" data-i18n="fps_pack_desc"></p>
+        <div id="mods-note" class="note hidden"></div>
+
+        <div id="drop" class="drop">
+          <span data-i18n="mods_drop"></span> <button id="pick" class="link" data-i18n="mods_add"></button>
+        </div>
+
+        <div class="card">
+          <div class="row search">
+            <input id="q" data-i18n-ph="mods_search_ph" />
+            <select id="src"><option value="modrinth">Modrinth</option><option value="curseforge">CurseForge</option></select>
+            <button id="btn-search" class="btn" data-i18n="mods_search"></button>
+          </div>
+          <div id="results" class="list"></div>
+        </div>
+
+        <div id="updates" class="card hidden"></div>
+
+        <h3 data-i18n="mods_installed"></h3>
+        <div id="installed" class="list"></div>
+      </div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section id="tab-settings" class="tab">
+      <div class="card grid">
+        <div>
+          <label data-i18n="settings_lang"></label>
+          <select id="lang"></select>
+        </div>
+        <div>
+          <label data-i18n="ram"></label>
+          <div class="row"><input id="ram" type="number" min="0" step="256" /><span class="muted small" data-i18n="ram_auto"></span><span class="muted small">(0)</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 data-i18n="hardware"></h3>
+        <div id="hw" class="mono small muted"></div>
+        <div id="plan" class="mono small"></div>
+      </div>
+
+      <div class="card">
+        <h3 data-i18n="closer_title"></h3>
+        <p class="muted small" data-i18n="closer_desc"></p>
+        <label class="check"><input type="checkbox" id="cl-en" /> <span data-i18n="closer_enable"></span></label>
+        <div id="cl-body" class="hidden">
+          <label class="check"><input type="checkbox" id="cl-re" /> <span data-i18n="closer_relaunch"></span></label>
+          <div class="row"><label data-i18n="closer_timeout"></label><input id="cl-to" type="number" min="1" max="60" class="narrow" /></div>
+          <div class="note" data-i18n="closer_warn"></div>
+          <button id="cl-refresh" class="btn ghost" data-i18n="closer_refresh"></button>
+          <div id="procs" class="list procs"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 data-i18n="adv_title"></h3>
+        <label data-i18n="jvm_flags"></label>
+        <textarea id="jvm" rows="2" spellcheck="false"></textarea>
+        <p class="muted small" data-i18n="jvm_hint"></p>
+        <label data-i18n="java_path"></label>
+        <input id="jpath" spellcheck="false" />
+        <label data-i18n="ms_client_id"></label>
+        <input id="msid" spellcheck="false" />
+        <label data-i18n="cf_key"></label>
+        <input id="cfkey" type="password" spellcheck="false" />
+      </div>
+
+      <div class="row">
+        <button id="save" class="btn" data-i18n="save"></button>
+        <button id="logs" class="btn ghost" data-i18n="open_logs"></button>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="app.js"></script>
+</body>
+</html>
