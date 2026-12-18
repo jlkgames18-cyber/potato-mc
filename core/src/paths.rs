@@ -17,6 +17,12 @@ impl Paths {
     pub fn config_file(&self) -> PathBuf {
         self.root.join("config.json")
     }
+    pub fn accounts_file(&self) -> PathBuf {
+        self.root.join("accounts.json")
+    }
+    pub fn skins(&self) -> PathBuf {
+        self.root.join("skins")
+    }
     pub fn logs(&self) -> PathBuf {
         self.root.join("logs")
     }

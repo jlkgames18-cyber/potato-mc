@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "potatoclient",
+  "version": "${version}",
+  "name": "Potato Client",
+  "description": "Lightweight POTATO MC client menus, HUD widgets and offline account switcher. Part of the PotatoMc launcher by Craftou.",
+  "authors": ["Craftou"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": { "client": ["com.craftou.potatoclient.PotatoClient"] },
+  "mixins": ["potatoclient.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.14.0",
+    "minecraft": "~1.20.1",
+    "java": ">=17",
+    "fabric-api": "*"
+  }
+}

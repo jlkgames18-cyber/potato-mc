@@ -16,7 +16,10 @@ use std::collections::HashSet;
 use std::path::PathBuf;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex};
-use tauri::{AppHandle, Emitter, State};
+use tauri::{AppHandle, Emitter, Manager, State};
+use potatomc_core::accounts::{self, Accounts};
+use potatomc_core::javadetect::{self, JavaInstall};
+use potatomc_core::potato;
 
 struct AppState {
     core: Core,
@@ -113,9 +116,25 @@ async fn launch(app: AppHandle, st: State<'_, AppState>) -> R<()> {
     let cfg = st.core.config();
     let busy = st.busy.clone();
     let a = app.clone();
+    let vis = cfg.launcher_visibility.clone();
     let sink: StateSink = Arc::new(move |s, code| {
         if s == "exited" {
             busy.store(false, Ordering::SeqCst);
+        }
+        if let Some(w) = a.get_webview_window("main") {
+            match (s, vis.as_str()) {
+                ("running", "hide") => {
+                    let _ = w.hide();
+                }
+                ("running", "close") => {
+                    a.exit(0);
+                }
+                ("exited", _) => {
+                    let _ = w.show();
+                    let _ = w.set_focus();
+                }
+                _ => {}
+            }
         }
         let _ = a.emit("game-state", serde_json::json!({ "state": s, "code": code }));
     });
@@ -139,6 +158,130 @@ fn open_logs(st: State<'_, AppState>) {
     {
         let _ = std::process::Command::new("xdg-open").arg(&dir).spawn();
     }
+}
+
+#[tauri::command]
+async fn sys_stats() -> R<jvm::Stats> {
+    tokio::task::spawn_blocking(jvm::stats).await.map_err(|e| Error::msg(e.to_string()))
+}
+
+#[tauri::command]
+async fn detect_java(st: State<'_, AppState>) -> R<Vec<JavaInstall>> {
+    let rt = st.core.paths.runtime();
+    tokio::task::spawn_blocking(move || javadetect::detect(&[rt])).await.map_err(|e| Error::msg(e.to_string()))
+}
+
+#[derive(Serialize)]
+struct PotatoStatus {
+    mc: &'static str,
+    supported: bool,
+    installed: bool,
+}
+
+#[tauri::command]
+fn potato_status(st: State<'_, AppState>) -> PotatoStatus {
+    let cfg = st.core.config();
+    let installed = st.core.paths.mods_dir("fabric", potato::MC).join(potato::FILE).exists();
+    PotatoStatus { mc: potato::MC, supported: potato::supported(&cfg.loader, &cfg.mc_version), installed }
+}
+
+#[tauri::command]
+async fn install_potato_client(st: State<'_, AppState>) -> R<()> {
+    let dir = st.core.paths.mods_dir("fabric", potato::MC);
+    potato::sync(&st.core.mods, &dir, true).await
+}
+
+#[tauri::command]
+async fn browse_mods(
+    st: State<'_, AppState>,
+    query: String,
+    loader: String,
+    mc: String,
+    source: String,
+    category: String,
+    sort: String,
+    offset: u32,
+) -> R<Vec<ModHit>> {
+    mods_dir(&st, &loader, &mc)?;
+    if source == "curseforge" {
+        let key = st.core.config().curseforge_key;
+        st.core.mods.cf_search(&key, &query, &mc, &loader).await
+    } else {
+        st.core.mods.browse(&query, &mc, &loader, &category, &sort, offset, 24).await
+    }
+}
+
+// ---------- offline accounts & skins ----------
+
+#[tauri::command]
+fn get_accounts(st: State<'_, AppState>) -> Accounts {
+    let mut a = Accounts::load(&st.core.paths);
+    let cfg = st.core.config();
+    if a.accounts.is_empty() {
+        a.ensure_from(&cfg.username);
+        let _ = a.save(&st.core.paths);
+    }
+    a
+}
+
+fn sync_username(st: &AppState, a: &Accounts) -> R<()> {
+    let mut cfg = st.core.config();
+    if !a.active.is_empty() {
+        cfg.username = a.active.clone();
+    }
+    cfg.save(&st.core.paths)
+}
+
+#[tauri::command]
+fn add_account(st: State<'_, AppState>, name: String) -> R<Accounts> {
+    let mut a = Accounts::load(&st.core.paths);
+    a.add(&name)?;
+    a.save(&st.core.paths)?;
+    sync_username(&st, &a)?;
+    Ok(a)
+}
+
+#[tauri::command]
+fn remove_account(st: State<'_, AppState>, name: String) -> R<Accounts> {
+    let mut a = Accounts::load(&st.core.paths);
+    a.remove(&name);
+    let _ = accounts::delete_skin(&st.core.paths, &name);
+    a.save(&st.core.paths)?;
+    sync_username(&st, &a)?;
+    Ok(a)
+}
+
+#[tauri::command]
+fn select_account(st: State<'_, AppState>, name: String) -> R<Accounts> {
+    let mut a = Accounts::load(&st.core.paths);
+    a.select(&name)?;
+    a.save(&st.core.paths)?;
+    let mut cfg = st.core.config();
+    cfg.account_kind = "offline".into();
+    cfg.username = a.active.clone();
+    cfg.save(&st.core.paths)?;
+    Ok(a)
+}
+
+#[tauri::command]
+fn save_skin(st: State<'_, AppState>, name: String, data: String, slim: bool) -> R<Accounts> {
+    accounts::save_skin(&st.core.paths, &name, &data)?;
+    let mut a = Accounts::load(&st.core.paths);
+    if let Some(acc) = a.accounts.iter_mut().find(|x| x.name.eq_ignore_ascii_case(&name)) {
+        acc.slim = slim;
+    }
+    a.save(&st.core.paths)?;
+    Ok(a)
+}
+
+#[tauri::command]
+fn get_skin(st: State<'_, AppState>, name: String) -> Option<String> {
+    accounts::read_skin(&st.core.paths, &name)
+}
+
+#[tauri::command]
+fn reset_skin(st: State<'_, AppState>, name: String) -> R<()> {
+    accounts::delete_skin(&st.core.paths, &name)
 }
 
 // ---------- auth ----------
@@ -268,6 +411,18 @@ fn main() {
             check_mod_updates,
             apply_mod_update,
             list_processes,
+            sys_stats,
+            detect_java,
+            potato_status,
+            install_potato_client,
+            browse_mods,
+            get_accounts,
+            add_account,
+            remove_account,
+            select_account,
+            save_skin,
+            get_skin,
+            reset_skin,
         ])
         .run(tauri::generate_context!())
         .expect("error while running PotatoMc");

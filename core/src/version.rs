@@ -43,6 +43,7 @@ pub struct LaunchParams {
     pub java: PathBuf,
     pub jvm_flags: Vec<String>,
     pub game_dir: PathBuf,
+    pub game_args: Vec<String>,
 }
 
 pub struct LaunchSpec {
@@ -484,6 +485,7 @@ impl VersionService {
         let Some(main) = v["mainClass"].as_str() else { bail!("version json has no mainClass") };
         args.push(main.into());
         args.extend(game);
+        args.extend(p.game_args.iter().cloned());
         Ok(LaunchSpec { java: p.java.clone(), args, game_dir: p.game_dir.clone() })
     }
 }

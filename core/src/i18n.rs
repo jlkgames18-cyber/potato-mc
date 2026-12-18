@@ -1,10 +1,12 @@
-//! LocalizationService: JSON dictionaries embedded in the binary (AR / EN / FR).
-pub const LANGS: [(&str, &str); 3] = [("ar", "العربية"), ("en", "English"), ("fr", "Français")];
+//! LocalizationService: JSON dictionaries embedded in the binary (AR / EN / FR / ES / DE).
+pub const LANGS: [(&str, &str); 5] = [("ar", "العربية"), ("en", "English"), ("fr", "Français"), ("es", "Español"), ("de", "Deutsch")];
 
 pub fn get(lang: &str) -> &'static str {
     match lang {
         "ar" => include_str!("../locales/ar.json"),
         "fr" => include_str!("../locales/fr.json"),
+        "es" => include_str!("../locales/es.json"),
+        "de" => include_str!("../locales/de.json"),
         _ => include_str!("../locales/en.json"),
     }
 }
@@ -37,5 +39,7 @@ mod tests {
         let en = keys(super::get("en"));
         assert_eq!(en, keys(super::get("ar")), "ar keys differ");
         assert_eq!(en, keys(super::get("fr")), "fr keys differ");
+        assert_eq!(en, keys(super::get("es")), "es keys differ");
+        assert_eq!(en, keys(super::get("de")), "de keys differ");
     }
 }

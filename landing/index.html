@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>PotatoMc Launcher - Lightweight Minecraft Launcher</title>
+<meta name="description" content="PotatoMc is a lightweight Minecraft Java launcher for low-end PCs with a built-in client mod, 3D skin viewer and automatic mod browser. By Craftou." />
+<style>
+:root{--gold:#e8b04a;--gold2:#ff9b3d;--bg:#120d09;--text:#f4e9d3;--muted:#a8977a;--line:rgba(255,214,140,.14)}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;background:radial-gradient(1000px 600px at 85% -10%,#3a2511,transparent 60%),radial-gradient(800px 500px at -10% 100%,#2b1a0c,transparent 55%),var(--bg);color:var(--text);min-height:100vh}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:20px;letter-spacing:.02em}
+.brand svg{width:40px;height:40px}
+.owner{color:var(--muted);font-size:13px}.owner b{color:var(--gold);letter-spacing:.05em}
+.hero{text-align:center;padding:70px 0 50px}
+.spud{width:130px;height:130px;margin:0 auto 10px;animation:sway 3.2s ease-in-out infinite alternate;filter:drop-shadow(0 18px 28px rgba(232,176,74,.28))}
+@keyframes sway{from{transform:perspective(500px) rotateY(-28deg)}to{transform:perspective(500px) rotateY(28deg)}}
+h1{font-size:clamp(34px,6vw,60px);margin:10px 0;letter-spacing:-.02em;line-height:1.05}
+h1 span{background:linear-gradient(135deg,var(--gold),var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--muted);font-size:18px;max-width:640px;margin:0 auto 34px;line-height:1.55}
+.btn{display:inline-flex;align-items:center;gap:12px;padding:18px 44px;border-radius:16px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1c1108;font-weight:800;font-size:20px;text-decoration:none;box-shadow:0 14px 40px rgba(255,155,61,.35);transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 20px 50px rgba(255,155,61,.5)}
+.btn svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.meta{margin-top:18px;color:var(--muted);font-size:13px;line-height:1.7}
+.meta code{background:rgba(255,255,255,.06);padding:2px 6px;border-radius:6px;font-size:11px;word-break:break-all}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:30px 0 50px}
+.card{background:rgba(40,30,20,.75);border:1px solid var(--line);border-radius:16px;padding:22px;transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-4px);border-color:rgba(232,176,74,.4)}
+.card h3{margin:0 0 8px;font-size:16px;color:var(--gold)}.card p{margin:0;color:var(--muted);font-size:14px;line-height:1.55}
+h2{text-align:center;margin:10px 0 4px;font-size:26px}
+.note{max-width:720px;margin:0 auto 50px;color:var(--muted);font-size:13px;line-height:1.6;text-align:center}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;text-align:center;color:var(--muted);font-size:13px}
+footer b{color:var(--gold)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#d9a65a" stroke="#8a5a22" stroke-width="2.5" d="M10 34c-3-13 8-24 23-24 14 0 24 8 22 22-2 14-12 22-26 22-10 0-17-7-19-20z"/><path fill="#e9c081" d="M18 24c4-7 12-10 20-9-8 1-14 5-17 12z"/><circle cx="26" cy="32" r="2.4" fill="#6b4520"/><circle cx="40" cy="28" r="2.4" fill="#6b4520"/><circle cx="34" cy="42" r="2.4" fill="#6b4520"/></svg>
+      PotatoMc
+    </div>
+    <div class="owner">Project Owner: <b>Craftou</b></div>
+  </header>
+
+  <section class="hero">
+    <svg class="spud" viewBox="0 0 64 64" aria-hidden="true"><path fill="#d9a65a" stroke="#8a5a22" stroke-width="2.5" d="M10 34c-3-13 8-24 23-24 14 0 24 8 22 22-2 14-12 22-26 22-10 0-17-7-19-20z"/><path fill="#e9c081" d="M18 24c4-7 12-10 20-9-8 1-14 5-17 12z"/><circle cx="26" cy="32" r="2.4" fill="#6b4520"/><circle cx="40" cy="28" r="2.4" fill="#6b4520"/><circle cx="34" cy="42" r="2.4" fill="#6b4520"/></svg>
+    <h1>The Minecraft launcher<br/>built for <span>low-end PCs</span></h1>
+    <p class="lead">Small, fast and rich in features: automatic mod browser, 3D skin studio, advanced Java settings, multiple offline accounts and the built-in Potato Client mod.</p>
+    <a class="btn" id="dl" href="https://gofile.io/d/1eVa0g8u" rel="noopener">
+      <svg viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>
+      Download for Windows
+    </a>
+    <div class="meta">
+      Version 0.2.0 &middot; PotatoMc-Setup.exe &middot; 1.69 MB &middot; Windows 10/11 (64-bit)<br/>
+      SHA-256 <code>c6c07672a6fcea81302eed69d13fd544c204081090d075aab35ff9740f229c51</code>
+    </div>
+  </section>
+
+  <h2>What is inside</h2>
+  <div class="grid">
+    <div class="card"><h3>Smooth 3D interface</h3><p>Animated dashboard with live RAM and CPU usage, page transitions, 3D skin viewer and a reduced-effects mode for weak hardware.</p></div>
+    <div class="card"><h3>Automatic mod browser</h3><p>Popular Modrinth mods appear instantly with icons, categories and one-click install. Search and filters are still there.</p></div>
+    <div class="card"><h3>Skin studio</h3><p>Upload a PNG or customize colors, preview in 3D, choose classic or slim arms and apply the skin to an account.</p></div>
+    <div class="card"><h3>Advanced Java settings</h3><p>Detect installed Java, Xms and Xmx sliders with presets for your RAM, JVM argument presets (G1GC, ZGC, Serial, potato), resolution and launcher visibility.</p></div>
+    <div class="card"><h3>Five languages</h3><p>English, Arabic with full right-to-left layout, French, Spanish and German. Switch instantly, no restart.</p></div>
+    <div class="card"><h3>Potato Client mod</h3><p>Lightweight POTATO MC menus, FPS, ping, CPS and armor HUD, zoom, fullbright, toggle sprint, custom crosshair and an in-game offline account switcher.</p></div>
+  </div>
+  <p class="note">Potato Client is bundled for Fabric 1.20.1 and installed automatically with Fabric API when you press Play on that profile. The installer includes the WebView2 loader and will fetch the Microsoft WebView2 runtime only if it is missing.</p>
+
+  <footer>PotatoMc Launcher &middot; Project Owner: <b>Craftou</b> &middot; Not affiliated with Mojang or Microsoft.</footer>
+</div>
+</body>
+</html>

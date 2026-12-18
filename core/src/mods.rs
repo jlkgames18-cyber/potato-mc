@@ -39,6 +39,8 @@ pub struct ModHit {
     pub downloads: u64,
     pub author: String,
     pub source: String,
+    pub categories: Vec<String>,
+    pub updated: String,
 }
 
 #[derive(Serialize, Clone, Debug)]
@@ -287,11 +289,22 @@ impl ModService {
     // ---------- Modrinth ----------
 
     pub async fn search(&self, query: &str, mc: &str, loader: &str, limit: u32) -> Result<Vec<ModHit>> {
-        let facets = json!([[format!("versions:{mc}")], ["project_type:mod"], [format!("categories:{loader}")]]).to_string();
+        self.browse(query, mc, loader, "", "relevance", 0, limit).await
+    }
+
+    /// Automatic catalogue: works with an empty query (popular mods first), plus category / sort / paging.
+    #[allow(clippy::too_many_arguments)]
+    pub async fn browse(&self, query: &str, mc: &str, loader: &str, category: &str, sort: &str, offset: u32, limit: u32) -> Result<Vec<ModHit>> {
+        let mut f = vec![json!([format!("versions:{mc}")]), json!(["project_type:mod"]), json!([format!("categories:{loader}")])];
+        if !category.is_empty() && category.chars().all(|c| c.is_ascii_lowercase() || c == '-') {
+            f.push(json!([format!("categories:{category}")]));
+        }
+        let facets = Value::Array(f).to_string();
+        let index = if ["relevance", "downloads", "follows", "newest", "updated"].contains(&sort) { sort } else { "relevance" };
         let v: Value = self
             .http
             .get(format!("{MR}/search"))
-            .query(&[("query", query), ("facets", &facets), ("limit", &limit.to_string())])
+            .query(&[("query", query), ("facets", &facets), ("limit", &limit.to_string()), ("offset", &offset.to_string()), ("index", index)])
             .send()
             .await?
             .error_for_status()?
@@ -311,6 +324,11 @@ impl ModService {
                 downloads: h["downloads"].as_u64().unwrap_or(0),
                 author: h["author"].as_str().unwrap_or_default().into(),
                 source: "modrinth".into(),
+                categories: h["display_categories"]
+                    .as_array()
+                    .map(|a| a.iter().filter_map(|c| c.as_str().map(String::from)).collect())
+                    .unwrap_or_default(),
+                updated: h["date_modified"].as_str().unwrap_or_default().chars().take(10).collect(),
             })
             .collect())
     }
@@ -494,6 +512,8 @@ impl ModService {
                 downloads: m["downloadCount"].as_f64().unwrap_or(0.0) as u64,
                 author: m["authors"][0]["name"].as_str().unwrap_or_default().into(),
                 source: "curseforge".into(),
+                categories: vec![],
+                updated: String::new(),
             })
             .collect())
     }

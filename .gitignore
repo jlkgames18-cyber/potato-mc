@@ -1,1 +1,7 @@
 target/
+
+target/
+mod/.gradle/
+mod/build/
+mod/run/
+.cargo/

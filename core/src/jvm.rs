@@ -133,3 +133,22 @@ pub fn tune(hw: &Hardware, java_major: u32, ram_override_mb: u32, custom_args: &
     }
     JvmPlan { xmx_mb: xmx, xms_mb: xms, gc: gc.into(), flags, notes }
 }
+
+#[derive(Serialize, Clone, Debug)]
+pub struct Stats {
+    pub total_mb: u64,
+    pub used_mb: u64,
+    pub cpu_pct: f32,
+}
+
+/// Live RAM / CPU usage for the dashboard.
+pub fn stats() -> Stats {
+    let mut sys = System::new();
+    sys.refresh_memory();
+    sys.refresh_cpu_usage();
+    std::thread::sleep(std::time::Duration::from_millis(220));
+    sys.refresh_cpu_usage();
+    let total = sys.total_memory() / 1024 / 1024;
+    let avail = sys.available_memory() / 1024 / 1024;
+    Stats { total_mb: total, used_mb: total.saturating_sub(avail), cpu_pct: sys.global_cpu_usage() }
+}

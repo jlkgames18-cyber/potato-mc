@@ -48,6 +48,7 @@ async fn vanilla_189_install_and_command() {
                 java: PathBuf::from("java"),
                 jvm_flags: vec!["-Xmx1G".into()],
                 game_dir: c.paths.instance("vanilla", "1.8.9"),
+                game_args: vec![],
             },
         )
         .unwrap();
@@ -79,6 +80,7 @@ async fn fabric_install_and_fps_pack() {
                 java: PathBuf::from("java"),
                 jvm_flags: vec![],
                 game_dir: c.paths.instance("fabric", "1.20.1"),
+                game_args: vec![],
             },
         )
         .unwrap();

@@ -4,7 +4,10 @@ Unicode true
 !include "LogicLib.nsh"
 
 !ifndef VERSION
-  !define VERSION "0.1.0"
+  !define VERSION "0.2.0"
+!endif
+!ifndef LOADER
+  !define LOADER "WebView2Loader.dll"
 !endif
 !ifndef EXE
   !define EXE "potatomc.exe"
@@ -28,10 +31,13 @@ BrandingText "PotatoMc ${VERSION}"
 !insertmacro MUI_LANGUAGE "English"
 !insertmacro MUI_LANGUAGE "Arabic"
 !insertmacro MUI_LANGUAGE "French"
+!insertmacro MUI_LANGUAGE "Spanish"
+!insertmacro MUI_LANGUAGE "German"
 
 Section "PotatoMc" SecMain
   SetOutPath "$INSTDIR"
   File "/oname=potatomc.exe" "${EXE}"
+  File "/oname=WebView2Loader.dll" "${LOADER}"
   WriteUninstaller "$INSTDIR\Uninstall.exe"
 
   CreateDirectory "$SMPROGRAMS\PotatoMc"
@@ -41,7 +47,7 @@ Section "PotatoMc" SecMain
   WriteRegStr HKCU "Software\PotatoMc" "InstallDir" "$INSTDIR"
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\PotatoMc" "DisplayName" "PotatoMc"
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\PotatoMc" "DisplayVersion" "${VERSION}"
-  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\PotatoMc" "Publisher" "PotatoMc"
+  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\PotatoMc" "Publisher" "Craftou"
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\PotatoMc" "DisplayIcon" "$INSTDIR\potatomc.exe"
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\PotatoMc" "UninstallString" '"$INSTDIR\Uninstall.exe"'
   WriteRegDWORD HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\PotatoMc" "NoModify" 1
@@ -61,6 +67,7 @@ SectionEnd
 
 Section "Uninstall"
   Delete "$INSTDIR\potatomc.exe"
+  Delete "$INSTDIR\WebView2Loader.dll"
   Delete "$INSTDIR\Uninstall.exe"
   RMDir "$INSTDIR"
   Delete "$SMPROGRAMS\PotatoMc\PotatoMc.lnk"

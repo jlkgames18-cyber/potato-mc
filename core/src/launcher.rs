@@ -1,4 +1,5 @@
 //! Core: dependency container + the end-to-end "Play" pipeline.
+use crate::accounts::Accounts;
 use crate::auth::{offline_session, AuthService, Session};
 use crate::config::Config;
 use crate::error::Result;
@@ -48,7 +49,9 @@ impl Core {
         if cfg.account_kind == "microsoft" {
             self.auth.session_from_stored(&cfg.ms_client_id).await
         } else {
-            offline_session(&cfg.username)
+            let acc = Accounts::load(&self.paths);
+            let name = if acc.active.is_empty() { cfg.username.clone() } else { acc.active };
+            offline_session(&name)
         }
     }
 
@@ -63,6 +66,13 @@ impl Core {
         state("install", None);
         let lv = (!cfg.loader_version.is_empty()).then_some(cfg.loader_version.as_str());
         let vid = adapter.install(&self.ctx, &cfg.mc_version, lv, &progress).await?;
+
+        if cfg.loader == "fabric" && cfg.mc_version == crate::potato::MC {
+            let dir = self.paths.mods_dir(&cfg.loader, &cfg.mc_version);
+            if let Err(e) = crate::potato::sync(&self.mods, &dir, cfg.potato_client).await {
+                crate::log_warn!("Potato Client sync failed: {e}");
+            }
+        }
 
         state("java", None);
         let major = self.ctx.versions.required_java(&vid)?;
@@ -84,11 +94,25 @@ impl Core {
             vec![]
         };
 
+        let mut flags = plan.flags.clone();
+        if cfg.xms_mb > 0 && !flags.is_empty() {
+            flags.retain(|f| !f.starts_with("-Xms"));
+            flags.insert(0, format!("-Xms{}M", cfg.xms_mb.min(plan.xmx_mb).max(128)));
+        }
+        flags.push(format!("-Dpotatomc.accounts={}", self.paths.accounts_file().to_string_lossy()));
+        flags.push(format!("-Dpotatomc.skins={}", self.paths.skins().to_string_lossy()));
+        let mut game_args: Vec<String> = vec![];
+        if cfg.fullscreen {
+            game_args.push("--fullscreen".into());
+        } else if cfg.width >= 320 && cfg.height >= 240 {
+            game_args.extend(["--width".to_string(), cfg.width.to_string(), "--height".to_string(), cfg.height.to_string()]);
+        }
         let params = LaunchParams {
             session,
             java,
-            jvm_flags: plan.flags,
+            jvm_flags: flags,
             game_dir: self.paths.instance(&cfg.loader, &cfg.mc_version),
+            game_args,
         };
         let mut child = match adapter.launch(&self.ctx, &vid, &params).await {
             Ok(c) => c,

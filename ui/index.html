@@ -7,155 +7,384 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></symbol>
+    <symbol id="i-puzzle" viewBox="0 0 24 24"><path d="M4 4h6v2.5a1.5 1.5 0 003 0V4h7v7h-2.5a1.5 1.5 0 000 3H20v6h-7v-2.5a1.5 1.5 0 00-3 0V20H4v-6h2.5a1.5 1.5 0 000-3H4z"/></symbol>
+    <symbol id="i-shirt" viewBox="0 0 24 24"><path d="M8 3L3 6l2 4 3-1v12h8V9l3 1 2-4-5-3a4 4 0 01-8 0z"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 5a3.5 3.5 0 010 6.5M18.5 14.5c2 .7 3 2.6 3 5.5"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h9M19 6h1M4 12h3M13 12h7M4 18h11M21 18h-1"/><circle cx="16" cy="6" r="2.5"/><circle cx="10" cy="12" r="2.5"/><circle cx="18" cy="18" r="2.5"/></symbol>
+    <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></symbol>
+    <symbol id="i-ram" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="9" rx="1.5"/><path d="M7 16v3M12 16v3M17 16v3M7 10.5v2M12 10.5v2M17 10.5v2"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V5M7 9l5-5 5 5M5 20h14"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.2-4.2"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 10-2.3 5.7M20 5v6h-6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol>
+    <symbol id="i-java" viewBox="0 0 24 24"><path d="M4 9h12v6a4 4 0 01-4 4H8a4 4 0 01-4-4z"/><path d="M16 10h2a2.5 2.5 0 010 5h-2M7 3v3M11 3v3"/></symbol>
+    <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></symbol>
+    <symbol id="i-potato" viewBox="0 0 64 64">
+      <path fill="#d9a65a" stroke="#8a5a22" stroke-width="2.5" d="M10 34c-3-13 8-24 23-24 14 0 24 8 22 22-2 14-12 22-26 22-10 0-17-7-19-20z"/>
+      <path fill="#e9c081" d="M18 24c4-7 12-10 20-9-8 1-14 5-17 12z"/>
+      <circle cx="26" cy="32" r="2.4" fill="#6b4520"/><circle cx="40" cy="28" r="2.4" fill="#6b4520"/><circle cx="34" cy="42" r="2.4" fill="#6b4520"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div id="bg" aria-hidden="true">
+  <div class="stage">
+    <i class="cube c1"></i><i class="cube c2"></i><i class="cube c3"></i><i class="cube c4"></i><i class="cube c5"></i><i class="cube c6"></i>
+  </div>
+</div>
+
+<div id="splash">
+  <div class="splash-3d"><div class="spud"><svg class="ico big fill"><use href="#i-potato"/></svg></div></div>
+  <div class="splash-title">POTATO MC</div>
+  <div class="splash-bar"><i></i></div>
+</div>
+
+<div class="app">
   <aside class="side">
-    <div class="brand"><span class="logo">🥔</span><span>PotatoMc</span></div>
+    <div class="brand">
+      <svg class="ico fill brand-ico"><use href="#i-potato"/></svg>
+      <div><b>PotatoMc</b><small>Launcher</small></div>
+    </div>
     <nav>
-      <button class="nav active" data-tab="play" data-i18n="nav_play"></button>
-      <button class="nav" data-tab="mods" data-i18n="nav_mods"></button>
-      <button class="nav" data-tab="settings" data-i18n="nav_settings"></button>
+      <button class="nav active" data-tab="dashboard"><svg class="ico"><use href="#i-home"/></svg><span data-i18n="nav_dashboard"></span></button>
+      <button class="nav" data-tab="play"><svg class="ico"><use href="#i-play"/></svg><span data-i18n="nav_play"></span></button>
+      <button class="nav" data-tab="mods"><svg class="ico"><use href="#i-puzzle"/></svg><span data-i18n="nav_mods"></span></button>
+      <button class="nav" data-tab="skins"><svg class="ico"><use href="#i-shirt"/></svg><span data-i18n="nav_skins"></span></button>
+      <button class="nav" data-tab="accounts"><svg class="ico"><use href="#i-users"/></svg><span data-i18n="nav_accounts"></span></button>
+      <button class="nav" data-tab="settings"><svg class="ico"><use href="#i-sliders"/></svg><span data-i18n="nav_settings"></span></button>
     </nav>
-    <div class="ver">v0.1.0</div>
+    <div class="side-foot">
+      <div class="owner"><span data-i18n="about_owner"></span><b>Craftou</b></div>
+      <div class="ver">v0.2.0</div>
+    </div>
   </aside>
 
   <main>
-    <!-- PLAY -->
-    <section id="tab-play" class="tab active">
-      <div class="card">
-        <h3 data-i18n="account"></h3>
-        <div class="seg" id="acc-seg">
-          <button data-kind="offline" data-i18n="acc_offline"></button>
-          <button data-kind="microsoft" data-i18n="acc_microsoft"></button>
+    <!-- DASHBOARD -->
+    <section id="tab-dashboard" class="page active">
+      <div class="hero card tilt">
+        <div class="hero-text">
+          <p class="eyebrow" data-i18n="dash_welcome"></p>
+          <h1 id="dash-name">Player</h1>
+          <p class="muted"><span data-i18n="dash_profile"></span>: <b id="dash-profile">-</b></p>
+          <div class="hero-actions">
+            <button class="btn primary big play-btn"><svg class="ico"><use href="#i-play"/></svg><span class="play-label" data-i18n="play"></span></button>
+            <button class="btn ghost" data-go="play"><svg class="ico"><use href="#i-sliders"/></svg><span data-i18n="play_profile"></span></button>
+          </div>
+          <div class="status-line"><i class="dot"></i><span class="status-text">-</span></div>
+          <div class="bar"><i class="prog-fill"></i></div>
         </div>
-        <div id="acc-offline" class="row">
-          <label data-i18n="username"></label>
-          <input id="username" maxlength="16" spellcheck="false" />
+        <div class="hero-3d"><canvas id="viewer-dash" width="320" height="360"></canvas><span class="hint" data-i18n="skin_hint"></span></div>
+      </div>
+
+      <div class="grid3 stagger">
+        <div class="card tilt stat">
+          <div class="stat-head"><svg class="ico"><use href="#i-ram"/></svg><span data-i18n="dash_ram"></span></div>
+          <div class="ring-wrap">
+            <svg class="ring" viewBox="0 0 80 80"><circle class="ring-bg" cx="40" cy="40" r="32"/><circle id="ring-ram" class="ring-fg" cx="40" cy="40" r="32"/></svg>
+            <div class="ring-text"><b id="ram-pct">0%</b><small id="ram-txt">-</small></div>
+          </div>
         </div>
-        <div id="acc-ms" class="hidden">
-          <div id="ms-signed" class="row hidden">
-            <span><span data-i18n="signed_in"></span> <b id="ms-name"></b></span>
-            <button id="ms-out" class="btn ghost" data-i18n="sign_out"></button>
-          </div>
-          <div id="ms-signin" class="row">
-            <button id="ms-in" class="btn" data-i18n="sign_in_ms"></button>
-          </div>
-          <div id="ms-code" class="code hidden">
-            <p data-i18n="ms_open_hint"></p>
-            <div class="big" id="ms-user-code"></div>
-            <div class="mono" id="ms-uri"></div>
-            <p class="muted" data-i18n="ms_waiting"></p>
-          </div>
+        <div class="card tilt stat">
+          <div class="stat-head"><svg class="ico"><use href="#i-cpu"/></svg><span data-i18n="dash_cpu"></span></div>
+          <div class="big-num"><b id="cpu-pct">0</b><small>%</small></div>
+          <div class="bar"><i id="cpu-bar"></i></div>
+          <p class="muted small" id="cpu-name">-</p>
+        </div>
+        <div class="card tilt stat">
+          <div class="stat-head"><svg class="ico"><use href="#i-monitor"/></svg><span data-i18n="hardware"></span></div>
+          <ul class="kv" id="hw-list"></ul>
         </div>
       </div>
 
-      <div class="card grid">
-        <div>
+      <div class="grid2 stagger">
+        <div class="card">
+          <h3 data-i18n="dash_actions"></h3>
+          <div class="actions">
+            <button class="btn" id="qa-logs"><svg class="ico"><use href="#i-folder"/></svg><span data-i18n="open_logs"></span></button>
+            <button class="btn" id="qa-fps"><svg class="ico"><use href="#i-bolt"/></svg><span data-i18n="fps_pack"></span></button>
+            <button class="btn" id="qa-potato"><svg class="ico"><use href="#i-star"/></svg><span>Potato Client</span></button>
+            <button class="btn" data-go="mods"><svg class="ico"><use href="#i-puzzle"/></svg><span data-i18n="mods_discover"></span></button>
+            <button class="btn" id="qa-java"><svg class="ico"><use href="#i-java"/></svg><span data-i18n="java_detect"></span></button>
+          </div>
+        </div>
+        <div class="card">
+          <h3 data-i18n="dash_recent"></h3>
+          <ul class="activity" id="activity"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLAY -->
+    <section id="tab-play" class="page">
+      <h2 class="page-title" data-i18n="nav_play"></h2>
+      <div class="grid2 stagger">
+        <div class="card">
+          <h3 data-i18n="play_profile"></h3>
           <label data-i18n="version"></label>
           <select id="mc"></select>
-          <label class="check"><input type="checkbox" id="snap" /> <span data-i18n="snapshots"></span></label>
-        </div>
-        <div>
-          <label data-i18n="loader"></label>
-          <select id="loader"></select>
-          <div id="lv-wrap">
-            <label data-i18n="loader_version"></label>
-            <select id="lv"></select>
+          <label class="check"><input type="checkbox" id="snap" /><span data-i18n="snapshots"></span></label>
+          <div class="row2">
+            <div><label data-i18n="loader"></label><select id="loader"></select></div>
+            <div><label data-i18n="loader_version"></label><select id="lv"></select></div>
           </div>
         </div>
+        <div class="card">
+          <h3 data-i18n="account"></h3>
+          <div class="seg" id="acc-seg">
+            <button data-kind="offline" data-i18n="acc_offline"></button>
+            <button data-kind="microsoft" data-i18n="acc_microsoft"></button>
+          </div>
+          <div id="play-offline">
+            <label data-i18n="acc_list"></label>
+            <select id="play-account"></select>
+          </div>
+          <div id="play-ms" class="hidden"><p class="muted" id="play-ms-name"></p></div>
+        </div>
       </div>
-
-      <div class="play-area">
-        <button id="play" class="play"><span data-i18n="play"></span></button>
-        <div class="progress"><div id="bar"></div></div>
-        <div id="status" class="muted"></div>
+      <div class="card potato-card stagger">
+        <svg class="ico fill potato-ico"><use href="#i-potato"/></svg>
+        <div class="grow">
+          <h3 data-i18n="potato_client"></h3>
+          <p class="muted" data-i18n="potato_desc"></p>
+          <p class="warn hidden" id="potato-warn" data-i18n="potato_unsupported"></p>
+        </div>
+        <label class="switch"><input type="checkbox" id="potato-on" /><i></i></label>
+      </div>
+      <div class="play-bar">
+        <button class="btn primary huge play-btn"><svg class="ico"><use href="#i-play"/></svg><span class="play-label" data-i18n="play"></span></button>
+        <div class="grow">
+          <div class="status-line"><i class="dot"></i><span class="status-text">-</span></div>
+          <div class="bar"><i class="prog-fill"></i></div>
+        </div>
       </div>
     </section>
 
     <!-- MODS -->
-    <section id="tab-mods" class="tab">
-      <div id="mods-vanilla" class="card hidden"><p data-i18n="mods_vanilla"></p></div>
-      <div id="mods-main">
-        <div class="bar-row">
-          <h2 id="mods-head"></h2>
-          <div class="spacer"></div>
-          <button id="btn-updates" class="btn ghost" data-i18n="btn_check_updates"></button>
-          <button id="btn-fps" class="btn" title=""><span data-i18n="fps_pack"></span></button>
+    <section id="tab-mods" class="page">
+      <div class="page-head">
+        <h2 class="page-title" data-i18n="mods_title"></h2>
+        <div class="seg small" id="mods-seg">
+          <button data-m="discover" class="on" data-i18n="mods_discover"></button>
+          <button data-m="installed" data-i18n="mods_installed"></button>
         </div>
-        <p class="muted small" data-i18n="fps_pack_desc"></p>
-        <div id="mods-note" class="note hidden"></div>
-
-        <div id="drop" class="drop">
-          <span data-i18n="mods_drop"></span> <button id="pick" class="link" data-i18n="mods_add"></button>
+      </div>
+      <p class="warn hidden" id="mods-vanilla" data-i18n="mods_vanilla"></p>
+      <div id="mods-discover">
+        <div class="toolbar">
+          <div class="search"><svg class="ico"><use href="#i-search"/></svg><input id="mod-q" type="search" data-i18n-ph="mods_search_ph" /></div>
+          <select id="mod-sort">
+            <option value="downloads" data-i18n="sort_downloads"></option>
+            <option value="relevance" data-i18n="sort_relevance"></option>
+            <option value="follows" data-i18n="sort_follows"></option>
+            <option value="newest" data-i18n="sort_newest"></option>
+            <option value="updated" data-i18n="sort_updated"></option>
+          </select>
+          <select id="mod-source"><option value="modrinth">Modrinth</option><option value="curseforge">CurseForge</option></select>
         </div>
+        <div class="chips" id="mod-cats"></div>
+        <p class="muted small"><span data-i18n="mods_for"></span> <b id="mods-for">-</b></p>
+        <div class="mod-grid" id="mod-grid"></div>
+        <div class="center"><button class="btn" id="mod-more" data-i18n="mods_more"></button></div>
+      </div>
+      <div id="mods-installed" class="hidden">
+        <div class="card drop" id="drop">
+          <span data-i18n="mods_drop"></span>
+          <button class="btn" id="mods-add" data-i18n="mods_add"></button>
+          <button class="btn" id="mods-updates" data-i18n="btn_check_updates"></button>
+          <button class="btn" id="mods-fps" data-i18n="fps_pack"></button>
+        </div>
+        <div id="updates"></div>
+        <ul class="mod-list" id="mod-list"></ul>
+      </div>
+    </section>
 
-        <div class="card">
-          <div class="row search">
-            <input id="q" data-i18n-ph="mods_search_ph" />
-            <select id="src"><option value="modrinth">Modrinth</option><option value="curseforge">CurseForge</option></select>
-            <button id="btn-search" class="btn" data-i18n="mods_search"></button>
+    <!-- SKINS -->
+    <section id="tab-skins" class="page">
+      <h2 class="page-title" data-i18n="skin_title"></h2>
+      <div class="skins">
+        <div class="card viewer-card tilt">
+          <canvas id="viewer-skin" width="420" height="520"></canvas>
+          <span class="hint" data-i18n="skin_hint"></span>
+        </div>
+        <div class="card skin-ctl">
+          <label data-i18n="skin_for"></label>
+          <select id="skin-account"></select>
+          <label data-i18n="skin_model"></label>
+          <div class="seg small" id="skin-model"><button data-slim="0" class="on" data-i18n="skin_classic"></button><button data-slim="1" data-i18n="skin_slim"></button></div>
+          <div class="btn-row">
+            <button class="btn" id="skin-upload"><svg class="ico"><use href="#i-upload"/></svg><span data-i18n="skin_upload"></span></button>
+            <button class="btn" id="skin-export"><svg class="ico"><use href="#i-download"/></svg><span data-i18n="skin_download"></span></button>
+            <button class="btn" id="skin-reset"><svg class="ico"><use href="#i-refresh"/></svg><span data-i18n="skin_reset"></span></button>
           </div>
-          <div id="results" class="list"></div>
+          <h4 data-i18n="skin_customize"></h4>
+          <div class="colors" id="skin-colors"></div>
+          <button class="btn primary" id="skin-apply"><svg class="ico"><use href="#i-check"/></svg><span data-i18n="skin_apply"></span></button>
+          <p class="muted small" data-i18n="skin_note"></p>
+          <input type="file" id="skin-file" accept="image/png" class="hidden" />
         </div>
+      </div>
+    </section>
 
-        <div id="updates" class="card hidden"></div>
-
-        <h3 data-i18n="mods_installed"></h3>
-        <div id="installed" class="list"></div>
+    <!-- ACCOUNTS -->
+    <section id="tab-accounts" class="page">
+      <h2 class="page-title" data-i18n="nav_accounts"></h2>
+      <div class="grid2">
+        <div class="card">
+          <h3 data-i18n="acc_list"></h3>
+          <ul class="acc-list stagger" id="acc-list"></ul>
+          <div class="add-row">
+            <input id="acc-new" maxlength="16" data-i18n-ph="acc_name_ph" />
+            <button class="btn primary" id="acc-add"><svg class="ico"><use href="#i-plus"/></svg><span data-i18n="acc_add"></span></button>
+          </div>
+          <p class="muted small" data-i18n="acc_note"></p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="acc_ms_title"></h3>
+          <div id="ms-out"><button class="btn primary" id="ms-in" data-i18n="sign_in_ms"></button></div>
+          <div id="ms-signed" class="hidden"><p><span data-i18n="signed_in"></span> <b id="ms-name"></b></p><button class="btn" id="ms-out-btn" data-i18n="sign_out"></button></div>
+        </div>
       </div>
     </section>
 
     <!-- SETTINGS -->
-    <section id="tab-settings" class="tab">
-      <div class="card grid">
-        <div>
-          <label data-i18n="settings_lang"></label>
-          <select id="lang"></select>
+    <section id="tab-settings" class="page">
+      <h2 class="page-title" data-i18n="nav_settings"></h2>
+      <div class="settings">
+        <div class="subnav" id="subnav">
+          <button data-s="general" class="on"><svg class="ico"><use href="#i-globe"/></svg><span data-i18n="set_general"></span></button>
+          <button data-s="java"><svg class="ico"><use href="#i-java"/></svg><span data-i18n="set_java"></span></button>
+          <button data-s="game"><svg class="ico"><use href="#i-monitor"/></svg><span data-i18n="set_game"></span></button>
+          <button data-s="closer"><svg class="ico"><use href="#i-bolt"/></svg><span data-i18n="closer_title"></span></button>
+          <button data-s="advanced"><svg class="ico"><use href="#i-sliders"/></svg><span data-i18n="adv_title"></span></button>
+          <button data-s="about"><svg class="ico"><use href="#i-info"/></svg><span data-i18n="set_about"></span></button>
         </div>
-        <div>
-          <label data-i18n="ram"></label>
-          <div class="row"><input id="ram" type="number" min="0" step="256" /><span class="muted small" data-i18n="ram_auto"></span><span class="muted small">(0)</span></div>
+        <div class="subpages">
+          <div class="sub active" id="s-general">
+            <div class="card">
+              <label data-i18n="settings_lang"></label>
+              <select id="lang"></select>
+              <label data-i18n="set_vis"></label>
+              <select id="vis">
+                <option value="keep" data-i18n="vis_keep"></option>
+                <option value="hide" data-i18n="vis_hide"></option>
+                <option value="close" data-i18n="vis_close"></option>
+              </select>
+              <label class="check"><input type="checkbox" id="lowfx" /><span data-i18n="set_lowfx"></span></label>
+              <p class="muted small" data-i18n="set_lowfx_desc"></p>
+              <button class="btn" id="open-logs"><svg class="ico"><use href="#i-folder"/></svg><span data-i18n="open_logs"></span></button>
+            </div>
+          </div>
+
+          <div class="sub" id="s-java">
+            <div class="card">
+              <h3 data-i18n="java_title"></h3>
+              <div class="java-path">
+                <input id="jpath" readonly />
+                <button class="btn" id="jbrowse" data-i18n="java_browse"></button>
+                <button class="btn" id="jdetect"><svg class="ico"><use href="#i-refresh"/></svg><span data-i18n="java_detect"></span></button>
+              </div>
+              <ul class="java-list" id="java-list"></ul>
+            </div>
+            <div class="card">
+              <h3 data-i18n="java_mem"></h3>
+              <p class="muted small"><span data-i18n="java_system"></span>: <b id="sys-ram">-</b> &nbsp; <span data-i18n="java_recommended"></span>: <b id="rec-ram">-</b></p>
+              <div class="chips" id="mem-presets"></div>
+              <label class="check"><input type="checkbox" id="ram-auto" /><span data-i18n="ram_auto"></span></label>
+              <div class="slider-row"><span data-i18n="java_xmx"></span><input type="range" id="xmx" min="512" max="8192" step="128" /><output id="xmx-out"></output></div>
+              <div class="slider-row"><span data-i18n="java_xms"></span><input type="range" id="xms" min="0" max="8192" step="128" /><output id="xms-out"></output></div>
+            </div>
+            <div class="card">
+              <h3 data-i18n="jvm_flags"></h3>
+              <p class="muted small" data-i18n="jvm_presets"></p>
+              <div class="chips" id="jvm-presets"></div>
+              <textarea id="jvm" rows="4" spellcheck="false"></textarea>
+              <p class="muted small" data-i18n="jvm_hint"></p>
+              <p class="warn hidden" id="zgc-warn" data-i18n="jvm_zgc"></p>
+              <h4 data-i18n="plan_flags"></h4>
+              <pre class="plan" id="plan">-</pre>
+            </div>
+          </div>
+
+          <div class="sub" id="s-game">
+            <div class="card">
+              <h3 data-i18n="game_res"></h3>
+              <div class="row2">
+                <div><label data-i18n="game_width"></label><input type="number" id="gw" min="320" max="7680" /></div>
+                <div><label data-i18n="game_height"></label><input type="number" id="gh" min="240" max="4320" /></div>
+              </div>
+              <div class="chips" id="res-presets"></div>
+              <label class="check"><input type="checkbox" id="gfull" /><span data-i18n="game_fullscreen"></span></label>
+              <p class="muted small" data-i18n="game_res_note"></p>
+            </div>
+          </div>
+
+          <div class="sub" id="s-closer">
+            <div class="card">
+              <h3 data-i18n="closer_title"></h3>
+              <p class="muted" data-i18n="closer_desc"></p>
+              <label class="check"><input type="checkbox" id="cl-en" /><span data-i18n="closer_enable"></span></label>
+              <div id="cl-body" class="hidden">
+                <label class="check"><input type="checkbox" id="cl-re" /><span data-i18n="closer_relaunch"></span></label>
+                <label data-i18n="closer_timeout"></label>
+                <input type="number" id="cl-to" min="1" max="60" />
+                <button class="btn" id="cl-refresh"><svg class="ico"><use href="#i-refresh"/></svg><span data-i18n="closer_refresh"></span></button>
+                <div id="procs" class="procs"></div>
+                <p class="warn" data-i18n="closer_warn"></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="sub" id="s-advanced">
+            <div class="card">
+              <label data-i18n="ms_client_id"></label>
+              <input id="msid" spellcheck="false" />
+              <label data-i18n="cf_key"></label>
+              <input id="cfkey" type="password" spellcheck="false" />
+            </div>
+          </div>
+
+          <div class="sub" id="s-about">
+            <div class="card about">
+              <div class="about-3d"><svg class="ico fill huge-ico"><use href="#i-potato"/></svg></div>
+              <h2 data-i18n="about_title"></h2>
+              <p class="muted" data-i18n="about_desc"></p>
+              <div class="owner-box">
+                <span data-i18n="about_owner"></span>
+                <b>Craftou</b>
+              </div>
+              <ul class="kv">
+                <li><span data-i18n="about_version"></span><b>0.2.0</b></li>
+                <li><span>Potato Client</span><b>1.0.0 (Fabric 1.20.1)</b></li>
+              </ul>
+              <h4 data-i18n="about_features"></h4>
+              <p class="muted small" data-i18n="about_credits_text"></p>
+            </div>
+          </div>
         </div>
-      </div>
-
-      <div class="card">
-        <h3 data-i18n="hardware"></h3>
-        <div id="hw" class="mono small muted"></div>
-        <div id="plan" class="mono small"></div>
-      </div>
-
-      <div class="card">
-        <h3 data-i18n="closer_title"></h3>
-        <p class="muted small" data-i18n="closer_desc"></p>
-        <label class="check"><input type="checkbox" id="cl-en" /> <span data-i18n="closer_enable"></span></label>
-        <div id="cl-body" class="hidden">
-          <label class="check"><input type="checkbox" id="cl-re" /> <span data-i18n="closer_relaunch"></span></label>
-          <div class="row"><label data-i18n="closer_timeout"></label><input id="cl-to" type="number" min="1" max="60" class="narrow" /></div>
-          <div class="note" data-i18n="closer_warn"></div>
-          <button id="cl-refresh" class="btn ghost" data-i18n="closer_refresh"></button>
-          <div id="procs" class="list procs"></div>
-        </div>
-      </div>
-
-      <div class="card">
-        <h3 data-i18n="adv_title"></h3>
-        <label data-i18n="jvm_flags"></label>
-        <textarea id="jvm" rows="2" spellcheck="false"></textarea>
-        <p class="muted small" data-i18n="jvm_hint"></p>
-        <label data-i18n="java_path"></label>
-        <input id="jpath" spellcheck="false" />
-        <label data-i18n="ms_client_id"></label>
-        <input id="msid" spellcheck="false" />
-        <label data-i18n="cf_key"></label>
-        <input id="cfkey" type="password" spellcheck="false" />
-      </div>
-
-      <div class="row">
-        <button id="save" class="btn" data-i18n="save"></button>
-        <button id="logs" class="btn ghost" data-i18n="open_logs"></button>
       </div>
     </section>
   </main>
+</div>
 
-  <div id="toast" class="toast hidden"></div>
-  <script src="app.js"></script>
+<div id="modal-root"></div>
+<div id="toast" class="toast hidden"></div>
+
+<script src="vendor/three.min.js"></script>
+<script src="skin3d.js"></script>
+<script src="app.js"></script>
 </body>
 </html>

@@ -40,6 +40,15 @@ pub struct Config {
     pub ms_client_id: String,
     pub curseforge_key: String,
     pub closer: CloserConfig,
+    /// Initial heap in MB, 0 = automatic.
+    pub xms_mb: u32,
+    pub width: u32,
+    pub height: u32,
+    pub fullscreen: bool,
+    /// "keep" | "hide" | "close" the launcher while the game runs
+    pub launcher_visibility: String,
+    /// Bundle the Potato Client mod (Fabric 1.20.1).
+    pub potato_client: bool,
 }
 
 impl Default for Config {
@@ -58,6 +67,12 @@ impl Default for Config {
             ms_client_id: option_env!("POTATOMC_MS_CLIENT_ID").unwrap_or("").into(),
             curseforge_key: String::new(),
             closer: CloserConfig::default(),
+            xms_mb: 0,
+            width: 854,
+            height: 480,
+            fullscreen: false,
+            launcher_visibility: "keep".into(),
+            potato_client: true,
         }
     }
 }
